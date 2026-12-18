@@ -9,3 +9,8 @@ shorts/
 *.jsonl
 *.vtt
 *.info.json
+
+# compiled Vision tools
+skills/tutorial-video-edit/scripts/facefind
+skills/tutorial-video-edit/scripts/ocrall
+__pycache__/
