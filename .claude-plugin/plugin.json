@@ -1,0 +1,18 @@
+{
+  "name": "youtube-growth-toolkit",
+  "version": "0.2.0",
+  "description": "YouTube skills for Claude Code: turn a creator's top videos into a writing-voice skill, find what separates a channel's best Shorts from its worst, and write upload copy built for search and AI answers (titles, description, chapters, Short caption) checked against YouTube's rules.",
+  "author": {
+    "name": "Ryan Carruthers"
+  },
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "youtube-seo",
+    "shorts",
+    "video-marketing",
+    "aeo",
+    "claude-code",
+    "scriptwriting"
+  ]
+}

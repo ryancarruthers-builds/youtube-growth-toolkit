@@ -1,83 +1,51 @@
-# YouTube Channel Analyzer
+# YouTube Growth Toolkit
 
-A Claude Code skill that reverse-engineers any YouTube creator's writing voice into a reusable script-writing tool.
+Claude Code skills for three YouTube jobs: learning how a creator writes, learning which Shorts actually work, and writing upload copy that gets a good video found.
 
-## What it does
+| Skill | What it does | What it replaces |
+|---|---|---|
+| [channel-analyzer](skills/channel-analyzer) | Pulls a creator's top videos by views, reads every transcript, and writes a reusable writing skill in their voice: hook structure, beat structure, sentence rhythm, how they use evidence, how they close, phrases they never use, title patterns and a quality checklist. Three top transcripts are embedded verbatim as benchmarks. | "Write it in the style of @creator" with nothing to go on |
+| [shorts-performance](skills/shorts-performance) | Pulls a channel's recent Shorts with views, likes, length, dates and transcripts. Ranks them by views per day so old and new Shorts compare fairly, compares the top 20% with the bottom 20%, then reads the hooks, topics and structure of both groups. It writes what to do more of, what to stop, and the next five Shorts to make. | "Post consistently and hook them in the first 3 seconds" |
+| [youtube-description](skills/youtube-description) | Five researched title options with one recommended, then a description in a fixed format: a hook that leads with the search phrase, an answer paragraph AI assistants can quote, one CTA, chapters timed from the final cut's transcript, steps, the on-screen prompt or recipe, live "go deeper" links, watch-next and three hashtags. Also writes the Short caption, and a script checks YouTube's rules before you paste. | Writing the description at upload time, from memory |
 
-Point it at a YouTube channel and it:
+They work as a loop. shorts-performance shows **what** works on a channel. channel-analyzer shows **how** it's written. youtube-description gets the finished video found.
 
-1. Fetches the top 20 videos by view count using `yt-dlp` — a free tool that pulls YouTube metadata without needing a Google API key
-2. Downloads every transcript and reads them in full
-3. Extracts hook structure, sentence rhythm, evidence habits, closing patterns, and the specific phrases that voice naturally avoids
-4. Selects the 3 highest-performing videos and embeds their full transcripts verbatim — so when you generate new scripts, you're matching against real examples, not just a description of them
-5. Outputs a reusable `SKILL.md` you can invoke any time
+## channel-analyzer
 
-The result isn't a one-off analysis. It's a standing writing assistant locked to a specific creator's voice.
+Say "Analyze @handle and build a writing skill from it". The skill fetches the top 20 videos by views (`--top 40` for more), reads the transcripts and writes `~/output/<handle>-writer/SKILL.md`. Copy that folder into `~/.claude/skills/` to use it.
 
-## Requirements
+Limits: it reads transcripts only, so delivery, B-roll and edit pacing aren't captured. It needs about 10 usable transcripts, and below that the output overfits. It's tuned for English.
 
-- [Claude Code](https://claude.ai/code) (the CLI)
-- Python 3
-- Two Python packages (the skill installs these for you):
-  ```
-  pip install yt-dlp youtube-transcript-api
-  ```
+Use the output to learn structure and rhythm. Don't publish scripts that pass off another creator's voice or lines as your own.
 
-## Installation
+## shorts-performance
 
-```bash
-# Clone the repo
-git clone https://github.com/ryancarr678-maker/yt-channel-analyzer.git
+Raw view counts rank last year's Shorts above last week's just because they've been up longer. The stats script ranks by **views per day, with age capped at 90 days**, leaves out anything under a week old, and reports how concentrated the views are. When the top 20% earn most of the views, the channel runs on breakouts, and the report focuses on what the breakouts share.
 
-# Copy the skill into your Claude Code skills directory
-cp -r yt-channel-analyzer/channel-analyzer ~/.claude/skills/
-```
+The script only counts: length, words spoken, like rate and title patterns. Why a hook works is a reading job, so the skill has the model read every top and bottom transcript and only call something a pattern if it's common in the top group **and** rare in the bottom. Views also depend on things a transcript can't show (the first frame, music, posting time), and the report says so.
 
-That's it. The next time you open Claude Code, the skill will be available.
+## youtube-description
 
-## Usage
+A YouTube description now has three readers:
 
-In Claude Code, just say what you want:
+- **YouTube and Google search** weigh the first ~150 characters and the chapters, which Google shows as "key moments". So the first line is the search phrase, and chapter titles say what happens instead of being clever.
+- **AI assistants** cite videos whose descriptions read like an answer: named tools, a plain sentence on what the video shows, the steps, and the exact prompt. Assistants quote this text when they cite the video.
+- **The viewer** wants the prompt, the links and one clear next step. Using the same CTA on every video teaches viewers one habit.
 
-```
-Analyze @mkbhd and build a writing skill from it.
-```
+YouTube's own rules are easy to break by accident: chapters need `0:00`, at least three, and 10 seconds each. Any `<` or `>` gets the whole description rejected. More than 15 hashtags means none of them count. [`check_description.py`](skills/youtube-description/scripts/check_description.py) catches all of these, plus dead links and missing link tracking. Channel settings (CTA, tracking, hashtags) live in one file per channel, from [a template](skills/youtube-description/references/channel-template.md).
 
-or
+[`references/example.md`](skills/youtube-description/references/example.md) is a real one: the full output for a video on how SaaS companies are growing without SEO.
+
+## Try it
 
 ```
-Reverse-engineer youtube.com/@sszuchan — I want to write like him.
+/plugin marketplace add ryancarruthers-builds/youtube-growth-toolkit
+/plugin install youtube-growth-toolkit@youtube-growth-toolkit
 ```
 
-Claude Code will fetch the top videos, read the transcripts, and write a new `SKILL.md` to `~/output/<handle>-writer/`. Copy that folder into `~/.claude/skills/` and the new writing skill is ready to use.
+Or copy the `skills/` folders into `~/.claude/skills/`.
 
-## What you get
+- channel-analyzer and shorts-performance need Python 3 and `pip install yt-dlp youtube-transcript-api`.
+- youtube-description works best with a keyword and title-scoring source connected (VidIQ, TubeBuddy or similar), but runs without one.
 
-The output skill captures:
-
-- **Voice and philosophy** — what the writer is actually doing and why it works
-- **Beat structure** — the repeatable arc the creator follows (if they have one)
-- **Sentence-level rules** — length defaults, rhythm, tense, fragment usage
-- **AI-avoidance rules** — the specific phrases that voice naturally dodges
-- **Title patterns** — extracted from real video titles
-- **Quality checklist** — criteria a generated script should pass
-- **3 reference transcripts** — pasted verbatim as voice benchmarks
-
-## Options
-
-Default is top 20 videos. For channels with more material:
-
-```
-Analyze @sszuchan with the top 40 videos.
-```
-
-## Limitations
-
-- **Transcripts only.** Delivery, B-roll, and edit pacing aren't captured.
-- **Needs ~10 usable transcripts minimum.** Below that, the output overfits.
-- **Auto-captions vary in quality.** Manually uploaded subtitles produce cleaner extraction.
-- **English-tuned.** Other languages will work but may need manual review.
-
-## Built by
-
-Ryan Carruthers — [LinkedIn](https://www.linkedin.com/in/ryancarruthers7)
+MIT licensed. Built by Ryan Carruthers ([LinkedIn](https://www.linkedin.com/in/ryancarruthers7/)).

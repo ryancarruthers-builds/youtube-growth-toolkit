@@ -1,13 +1,13 @@
 ---
 name: <channel-handle>-writer
-description: <Write a description that triggers when the user wants to write in this channel's voice. Include the creator name, the format (shorts/long-form/essays), the length range, and several trigger phrases. Follow the pattern of shorts-writer's description: explicit about what it produces, what topics or formats it covers, and what NOT to use it for. ~80-120 words.>
+description: <Write a description that triggers when the user wants to write in this channel's voice. Include the creator name, the format (shorts/long-form/essays), the length range, and several trigger phrases. Be explicit about what it produces, what topics or formats it covers, and what NOT to use it for. ~80-120 words.>
 ---
 
 # <Creator Name> writer
 
 ## What this skill produces
 
-<1 paragraph. Word count range, runtime range, format type (short / long essay / commentary / tutorial), and the one-line thesis of what this writer is actually doing. Match the opening of shorts-writer — be specific about output shape.>
+<1 paragraph. Word count range, runtime range, format type (short / long essay / commentary / tutorial), and the one-line thesis of what this writer is actually doing. Be specific about output shape.>
 
 ## Provenance
 
@@ -65,7 +65,7 @@ Cut these entirely. State the direct claim instead.
 
 ## Quality checklist
 
-- [ ] <8-12 checkboxes. Each should be a specific, testable question about the draft. Mirror the style of shorts-writer's checklist but tailor to this voice.>
+- [ ] <8-12 checkboxes. Each should be a specific, testable question about the draft. Tailor them to this voice.>
 - [ ] Does it sound like a person talking when read aloud?
 
 ---

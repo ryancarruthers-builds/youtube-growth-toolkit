@@ -1,9 +1,11 @@
 .DS_Store
-corpus/
-output/
-*.jsonl
-*.vtt
-*.info.json
 __pycache__/
 *.pyc
 .claude/
+# fetched channel data (other creators' transcripts) stays local
+corpus/
+output/
+shorts/
+*.jsonl
+*.vtt
+*.info.json

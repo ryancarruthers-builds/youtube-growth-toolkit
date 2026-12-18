@@ -7,7 +7,7 @@ description: Reverse-engineer a YouTube channel's scriptwriting voice into a reu
 
 ## What this skill produces
 
-A new `SKILL.md` file — structured like `shorts-writer` — that captures the voice, beat structure, sentence-level patterns, and AI-avoidance rules extracted from a specific YouTube channel's top-performing scripts. The output is a standalone skill the user can drop into `~/.claude/skills/` and invoke later to generate new scripts in that channel's voice.
+A new `SKILL.md` file that captures the voice, beat structure, sentence-level patterns, and AI-avoidance rules extracted from a specific YouTube channel's top-performing scripts. The output is a standalone skill the user can drop into `~/.claude/skills/` and invoke later to generate new scripts in that channel's voice.
 
 ## When to run this skill
 
@@ -71,20 +71,20 @@ Choose 3 transcripts that best represent the channel's voice. Prioritize:
 2. Representative of the dominant format (if the channel has a clear one)
 3. Clean transcripts — auto-captions with heavy errors hurt more than they help
 
-These will be embedded verbatim in the output SKILL.md as voice benchmarks, following the pattern at the bottom of `shorts-writer`.
+These will be embedded verbatim in the output SKILL.md as voice benchmarks, following the reference-transcript section at the bottom of `templates/skill_template.md`.
 
 ### Step 5 — Write the new SKILL.md
 
 Use the template in `templates/skill_template.md` as the scaffold. Fill in every section based on what you observed in Step 3. Specifically:
 
-- **Name and description.** Use the channel's creator name or handle. The description must include enough trigger phrases that Claude Code will route style requests to this skill. Follow the pattern of `shorts-writer`'s description.
+- **Name and description.** Use the channel's creator name or handle. The description must include enough trigger phrases that Claude Code will route style requests to this skill. Follow the description guidance in `templates/skill_template.md`.
 - **Voice and philosophy.** 2-3 paragraphs. What is this writer actually doing? What system or worldview underlies the scripts? What is the emotional register?
 - **Structure.** If the writer follows a repeatable beat structure (like Sam Szuchan's 5-beat arc), document it with timing estimates. If they don't, describe the looser patterns you see and name them honestly as patterns rather than rules.
 - **Sentence-level style rules.** Specific, observed habits. Sentence length defaults, tense choices, rhythm rules, direct-address patterns. Include at least one "never use" list drawn from phrases the writer demonstrably avoids.
-- **AI-avoidance rules.** Any specific tells this channel's voice naturally dodges — these become hard rules in the output skill. The mirror-contrast rule from `shorts-writer` is a strong default; keep or adapt it.
+- **AI-avoidance rules.** Any specific tells this channel's voice naturally dodges — these become hard rules in the output skill. Banning mirror-contrast lines ("It's not X. It's Y.") is a strong default; keep or adapt it.
 - **Title rules.** Extract patterns from actual video titles in `videos.json`.
 - **Quality checklist.** 8-12 checkboxes that a generated script should pass.
-- **Reference transcripts.** The 3 chosen in Step 4, pasted verbatim with view count, runtime, and URL headers — match the format used in `shorts-writer`.
+- **Reference transcripts.** The 3 chosen in Step 4, pasted verbatim with view count, runtime, and URL headers — match the format in `templates/skill_template.md`.
 
 Output the new skill to `~/output/<channel-handle>-writer/SKILL.md`. Create the directory if it doesn't exist.
 
@@ -105,7 +105,7 @@ The generated SKILL.md must be usable by a future Claude instance with zero addi
 - Every rule must be specific enough to act on. "Use strong verbs" is useless. "Open with a named person and a year" is actionable.
 - The reference transcripts must be present verbatim at the bottom — they are the voice benchmark when instructions get abstract.
 - The description field must trigger reliably. Test it mentally: if a user typed "help me write in [creator]'s style," would this skill surface?
-- Do not copy `shorts-writer` wholesale. A channel with a different format needs a different beat structure. Copying the 5-beat arc when the source doesn't use one produces garbage output.
+- Do not copy another channel's writer skill wholesale. A channel with a different format needs a different beat structure. Copying the 5-beat arc when the source doesn't use one produces garbage output.
 
 ## What this skill deliberately doesn't do
 

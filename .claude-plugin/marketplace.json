@@ -1,0 +1,13 @@
+{
+  "name": "youtube-growth-toolkit",
+  "owner": {
+    "name": "Ryan Carruthers"
+  },
+  "plugins": [
+    {
+      "name": "youtube-growth-toolkit",
+      "source": "./",
+      "description": "Voice analysis, Shorts performance analysis and upload copy for YouTube, in Claude Code."
+    }
+  ]
+}
